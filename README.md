@@ -11,7 +11,7 @@
 
 The following features are supported:
 - New Slint project creation
-- Syntax highlighting
+- Syntax highlighting with customizable colors
 - Preview support
 - Code completion
 - Document formatting

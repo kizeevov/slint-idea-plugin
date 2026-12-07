@@ -18,6 +18,16 @@ object SlintColors {
     val OPERATION_SIGN =
             createTextAttributesKey("SLINT_OPERATION_SIGN", DefaultLanguageHighlighterColors.OPERATION_SIGN)
 
+    val COLOR_LITERAL = createTextAttributesKey("SLINT_COLOR_LITERAL", DefaultLanguageHighlighterColors.NUMBER)
+    val LENGTH_LITERAL = createTextAttributesKey("SLINT_LENGTH_LITERAL", DefaultLanguageHighlighterColors.NUMBER)
+    val DURATION_LITERAL = createTextAttributesKey("SLINT_DURATION_LITERAL", DefaultLanguageHighlighterColors.NUMBER)
+    val ANGLE_LITERAL = createTextAttributesKey("SLINT_ANGLE_LITERAL", DefaultLanguageHighlighterColors.NUMBER)
+    val RELATIVE_FONT_SIZE_LITERAL =
+            createTextAttributesKey("SLINT_RELATIVE_FONT_SIZE_LITERAL", DefaultLanguageHighlighterColors.NUMBER)
+    val BOOLEAN_LITERAL = createTextAttributesKey("SLINT_BOOLEAN_LITERAL", DefaultLanguageHighlighterColors.KEYWORD)
+    val ALIGNMENT_LITERAL = createTextAttributesKey("SLINT_ALIGNMENT_LITERAL", DefaultLanguageHighlighterColors.KEYWORD)
+    val BUILTIN_TYPE = createTextAttributesKey("SLINT_BUILTIN_TYPE", DefaultLanguageHighlighterColors.KEYWORD)
+
     val TYPE_NAME = createTextAttributesKey("SLINT_TYPE_NAME", DefaultLanguageHighlighterColors.CLASS_NAME)
     val TYPE_REFERENCE = createTextAttributesKey("SLINT_TYPE_REFERENCE", TYPE_NAME)
     val ATTRIBUTE = createTextAttributesKey("SLINT_ATTRIBUTE", DefaultLanguageHighlighterColors.METADATA)

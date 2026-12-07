@@ -30,6 +30,7 @@
         <!--Syntax Highlighting-->
         <lang.syntaxHighlighter language="Slint"
                                 implementationClass="dev.slint.ideaplugin.ide.highlighting.SlintSyntaxHighlighter"/>
+        <colorSettingsPage implementation="dev.slint.ideaplugin.ide.highlighting.SlintColorSettingsPage"/>
 
         <!-- Editor -->
         <lang.braceMatcher language="Slint"
