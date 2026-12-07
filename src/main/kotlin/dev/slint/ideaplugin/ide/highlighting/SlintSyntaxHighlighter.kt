@@ -28,6 +28,7 @@ class SlintSyntaxHighlighter : SyntaxHighlighterBase() {
             put(SlintElementTypes.STRING_LITERAL, SlintColors.STRING_LITERAL)
             put(SlintElementTypes.COLOR_LITERAL, SlintColors.COLOR_LITERAL)
             put(SlintElementTypes.IDENTIFIER, SlintColors.IDENTIFIER)
+            put(SlintElementTypes.AT, SlintColors.ATTRIBUTE)
 
             fillMap(this, SLINT_KEYWORDS, SlintColors.KEYWORD)
             fillMap(this, SLINT_KEYWORDS_OTHER, SlintColors.KEYWORD)

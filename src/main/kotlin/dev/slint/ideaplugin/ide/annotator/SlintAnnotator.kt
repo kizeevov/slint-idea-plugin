@@ -16,6 +16,12 @@ class SlintAnnotator : Annotator {
             "black", "silver", "gray", "white", "maroon", "red", "purple", "fuchsia",
             "green", "lime", "olive", "yellow", "navy", "blue", "teal", "aqua"
         )
+        private val ATTRIBUTE_NAMES = setOf("deprecated", "shadowable", "testable", "rust-attr", "rustattr")
+        private val BUILTIN_FUNCTION_NAMES = setOf(
+            "children", "image-url", "image_url", "tr", "keys", "markdown",
+            "linear-gradient", "linear_gradient", "radial-gradient", "radial_gradient",
+            "conic-gradient", "conic_gradient"
+        )
     }
 
     override fun annotate(element: PsiElement, holder: AnnotationHolder) {
@@ -36,8 +42,22 @@ class SlintAnnotator : Annotator {
             SlintElementTypes.RELATIVE_FONT_SIZE_LITERAL ->
                 annotateWithInfo(element, holder, SlintColors.RELATIVE_FONT_SIZE_LITERAL)
 
+            SlintElementTypes.AT -> annotateAt(element, holder)
             SlintElementTypes.IDENTIFIER -> annotateIdentifier(element, holder)
         }
+    }
+
+    private fun annotateAt(element: PsiElement, holder: AnnotationHolder) {
+        val nameElement = element.nextVisibleSibling() ?: return
+        if (nameElement.elementType != SlintElementTypes.IDENTIFIER) return
+
+        val attributesKey = when (nameElement.text) {
+            in ATTRIBUTE_NAMES -> SlintColors.ATTRIBUTE
+            in BUILTIN_FUNCTION_NAMES -> SlintColors.BUILTIN_FUNCTION
+            else -> return
+        }
+
+        annotateWithInfo(element, holder, attributesKey)
     }
 
     private fun annotateIdentifier(element: PsiElement, holder: AnnotationHolder) {
@@ -46,6 +66,11 @@ class SlintAnnotator : Annotator {
         val next = element.nextVisibleSibling()
 
         val attributesKey = when {
+            previous?.elementType == SlintElementTypes.AT -> when (element.text) {
+                in ATTRIBUTE_NAMES -> SlintColors.ATTRIBUTE
+                in BUILTIN_FUNCTION_NAMES -> SlintColors.BUILTIN_FUNCTION
+                else -> null
+            }
             parentType == SlintElementTypes.COMPONENT_NAME -> SlintColors.TYPE_NAME
             parentType == SlintElementTypes.BUILTIN_TYPE -> SlintColors.BUILTIN_TYPE
             parentType == SlintElementTypes.BOOLEAN_LITERAL -> SlintColors.BOOLEAN_LITERAL

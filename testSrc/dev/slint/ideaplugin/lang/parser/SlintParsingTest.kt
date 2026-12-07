@@ -27,4 +27,64 @@ class SlintParsingTest : ParsingTestCase("parser", "slint", SlintParserDefinitio
     fun testEnumTrailingComma() = doTest(true)
     fun testInOutUnderscore() = doTest(true)
     fun testParsingTest() = doTest(true)
+
+    fun testMemberAttributes() {
+        parseFile(
+            "MemberAttributes",
+            """
+            |component Foo {
+            |    @shadowable @deprecated("Use bar")
+            |    in-out property <int> old;
+            |
+            |    @deprecated("Use new callback")
+            |    callback changed-old();
+            |
+            |    @testable
+            |    public function test() {}
+            |}
+            """.trimMargin()
+        )
+        ensureNoErrorElements()
+    }
+
+    fun testStructFieldDefaults() {
+        parseFile(
+            "StructFieldDefaults",
+            """
+            |struct Player {
+            |    name: string = "unknown",
+            |    score: int = 42,
+            |}
+            |
+            |component Foo {
+            |    in property <Player> player;
+            |}
+            """.trimMargin()
+        )
+        ensureNoErrorElements()
+    }
+
+    fun testRustAttr() {
+        parseFile(
+            "RustAttr",
+            """
+            |@rust-attr(derive(Clone, Debug))
+            |struct Foo {
+            |    value: int,
+            |}
+            |
+            |@rustattr(cfg(test))
+            |enum Bar {
+            |    A,
+            |    B,
+            |}
+            |
+            |@rust-attr(serde(rename_all = "camelCase"))
+            |export struct Baz {
+            |    value: string,
+            |}
+            """.trimMargin()
+        )
+        ensureNoErrorElements()
+    }
 }

@@ -40,5 +40,30 @@ class SlintParserUtil  : GeneratedParserUtilBase() {
         fun isWhiteSpace(b: PsiBuilder, @Suppress("UNUSED_PARAMETER") level: Int): Boolean {
             return b.rawLookup(-1) == TokenType.WHITE_SPACE
         }
+
+        /**
+         * Consumes a balanced `(...)` group used by `@rust-attr(...)`.
+         * The content is arbitrary Rust attribute syntax, so it is skipped token by token.
+         */
+        @JvmStatic
+        fun parseRustAttrArguments(builder: PsiBuilder, @Suppress("UNUSED_PARAMETER") level: Int): Boolean {
+            if (builder.tokenText != "(") return false
+
+            var depth = 0
+            while (!builder.eof()) {
+                when (builder.tokenText) {
+                    "(" -> depth++
+                    ")" -> {
+                        depth--
+                        if (depth == 0) {
+                            builder.advanceLexer()
+                            return true
+                        }
+                    }
+                }
+                builder.advanceLexer()
+            }
+            return false
+        }
     }
 }

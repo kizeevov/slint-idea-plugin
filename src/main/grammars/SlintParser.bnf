@@ -50,6 +50,7 @@
     RPAREN          = ')'
     LBRACKET        = '['
     RBRACKET        = ']'
+    AT              = '@'
     EQ              = '='
     SEMICOLON       = ';'
     QUEST           = '?'
@@ -93,7 +94,8 @@
 Schema ::= Declaration*
 
 private Declaration ::=
-    ImportDefinition
+    RustAttributedDeclaration
+    | ImportDefinition
     | ReExportDefinition
     | ExportDefinition
     | GlobalDefinition
@@ -104,8 +106,11 @@ private Declaration ::=
         pin=1
         recoverWhile=Declaration_recover
     }
+
+private RustAttributedDeclaration ::= RustAttr+ (StructDefinition | EnumDefinition | EXPORT (StructDefinition | EnumDefinition))
+private RustAttr ::= AT ('rust-attr' | 'rustattr') <<parseRustAttrArguments>>
 private Declaration_recover ::= !TopLevelKeywords
-private TopLevelKeywords ::= EXPORT | IMPORT | STRUCT | COMPONENT | GLOBAL | ENUM
+private TopLevelKeywords ::= EXPORT | IMPORT | STRUCT | COMPONENT | GLOBAL | ENUM | AT
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // Import/Export
@@ -149,17 +154,15 @@ private ComponentMembers ::= ComponentMemberDefinition* {
     recoverWhile="simple_scope_recover"
 }
 private ComponentMemberDefinition ::=
-    InternalComponentDeclaration
+    MemberAttributes? (PropertyDefinition | CallbackDefinition | FunctionDefinition)
+    | InternalComponentDeclaration
     | PropertyDeclaration
     | PropertyInitDeclaration
     | PropertyBindingDeclaration
-    | PropertyDefinition
-    | CallbackDefinition
     | CallbackDeclaration
     | ChangedCallbackDeclaration
     | AnimateDeclaration
     | StatesDefinition
-    | FunctionDefinition
     | ChildrenFunction
     | RepetitionDefinition
     | ConditionalDefinition
@@ -182,6 +185,7 @@ private ComponentMember_recover ::=
     | ChildrenFunction
     | FOR
     | IF
+    | AT
     | '}'
 )
 
@@ -189,6 +193,13 @@ private InternalComponentDeclaration ::= ComponentName InternalComponentBody
 InternalComponentBody ::= '{' ComponentMembers '}' {
     pin=1
 }
+
+// Attributes
+private MemberAttributes ::= MemberAttribute+
+private MemberAttribute ::= DeprecatedAttribute | ShadowableAttribute | TestableAttribute
+private DeprecatedAttribute ::= AT 'deprecated' '(' STRING_LITERAL ')' { pin=3 }
+private ShadowableAttribute ::= AT 'shadowable'
+private TestableAttribute ::= AT 'testable'
 
 // Property
 private PropertyDeclaration ::= FieldIdentifier Expression ';'
@@ -369,7 +380,7 @@ private StructMemberDefinition ::=
 }
 private StructMember_recover ::= !(Identifier | '}')
 
-private StructFieldDeclaration ::= FieldIdentifier Type ','? { pin=2 }
+private StructFieldDeclaration ::= FieldIdentifier Type (EQ Expression)? ','? { pin=2 }
 
 private AnonymousStructDefinition ::= StructBody
 

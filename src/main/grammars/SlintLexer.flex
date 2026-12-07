@@ -69,6 +69,7 @@ DOC_COMMENT="/"\*([^*]|[\r\n]|(\*+([^*/]|[\r\n])))*\*+"/"
   ")"                     { return RPAREN; }
   "["                     { return LBRACKET; }
   "]"                     { return RBRACKET; }
+  "@"                     { return AT; }
   "="                     { return EQ; }
   ";"                     { return SEMICOLON; }
   "?"                     { return QUEST; }
