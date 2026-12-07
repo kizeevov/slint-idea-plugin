@@ -31,6 +31,8 @@ object SlintColors {
     val TYPE_NAME = createTextAttributesKey("SLINT_TYPE_NAME", DefaultLanguageHighlighterColors.CLASS_NAME)
     val TYPE_REFERENCE = createTextAttributesKey("SLINT_TYPE_REFERENCE", TYPE_NAME)
     val ATTRIBUTE = createTextAttributesKey("SLINT_ATTRIBUTE", DefaultLanguageHighlighterColors.METADATA)
+    val BUILTIN_FUNCTION =
+            createTextAttributesKey("SLINT_BUILTIN_FUNCTION", DefaultLanguageHighlighterColors.FUNCTION_CALL)
     val PARAMETER = createTextAttributesKey("SLINT_PARAMETER", DefaultLanguageHighlighterColors.PARAMETER)
     val FIELD_NAME = createTextAttributesKey("SLINT_FIELD_NAME", DefaultLanguageHighlighterColors.INSTANCE_FIELD)
     val FIELD_REFERENCE = createTextAttributesKey("SLINT_FIELD_REFERENCE", FIELD_NAME)

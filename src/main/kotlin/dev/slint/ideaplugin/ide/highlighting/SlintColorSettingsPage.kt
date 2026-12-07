@@ -36,6 +36,8 @@ class SlintColorSettingsPage : ColorSettingsPage {
             descriptor("color.settings.attribute.string", SlintColors.STRING_LITERAL),
             descriptor("color.settings.attribute.keyword", SlintColors.KEYWORD),
             descriptor("color.settings.attribute.identifier", SlintColors.IDENTIFIER),
+            descriptor("color.settings.attribute.attribute", SlintColors.ATTRIBUTE),
+            descriptor("color.settings.attribute.builtin.function", SlintColors.BUILTIN_FUNCTION),
             descriptor("color.settings.attribute.number", SlintColors.NUMBER),
             descriptor("color.settings.attribute.color.literal", SlintColors.COLOR_LITERAL),
             descriptor("color.settings.attribute.length.literal", SlintColors.LENGTH_LITERAL),
@@ -65,6 +67,8 @@ class SlintColorSettingsPage : ColorSettingsPage {
             "type" to SlintColors.TYPE_NAME,
             "typeRef" to SlintColors.TYPE_REFERENCE,
             "builtin" to SlintColors.BUILTIN_TYPE,
+            "builtinFunction" to SlintColors.BUILTIN_FUNCTION,
+            "attribute" to SlintColors.ATTRIBUTE,
             "property" to SlintColors.FIELD_NAME,
             "reference" to SlintColors.FIELD_REFERENCE,
             "function" to SlintColors.FUNCTION,
@@ -90,6 +94,9 @@ class SlintColorSettingsPage : ColorSettingsPage {
             |}
             |
             |export component <type>AppWindow</type> inherits <type>Window</type> {
+            |    <attribute>@deprecated</attribute>("Use new-name instead")
+            |    in-out property <<builtin>int</builtin>> <property>old-counter</property>: <number>42</number>;
+            |
             |    in-out property <<builtin>int</builtin>> <property>counter</property>: <number>42</number>;
             |    property <<typeRef>Point</typeRef>> <property>position</property>;
             |    property <<builtin>bool</builtin>> <property>enabled</property>: <boolean>true</boolean>;
@@ -108,7 +115,7 @@ class SlintColorSettingsPage : ColorSettingsPage {
             |        spacing: <length>8px</length>;
             |
             |        <type>Text</type> {
-            |            text: "Counter: \{<reference>root.counter</reference>}";
+            |            text: <builtinFunction>@tr</builtinFunction>("Counter: \{<reference>root.counter</reference>}");
             |            horizontal-alignment: <alignment>center</alignment>;
             |        }
             |
