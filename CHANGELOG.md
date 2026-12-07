@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-07
+
 ### Features
 
 - Slint-LSP binary v1.19.1
@@ -243,7 +245,8 @@
 
 - added highlighting of numeric values with units;
 
-[Unreleased]: https://github.com/kizeevov/slint-idea-plugin/compare/v1.7.4...HEAD
+[Unreleased]: https://github.com/kizeevov/slint-idea-plugin/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/kizeevov/slint-idea-plugin/compare/v1.7.4...v1.8.0
 [1.7.4]: https://github.com/kizeevov/slint-idea-plugin/compare/v1.7.3...v1.7.4
 [1.7.3]: https://github.com/kizeevov/slint-idea-plugin/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/kizeevov/slint-idea-plugin/compare/v1.6.1...v1.7.2
