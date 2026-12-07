@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Features
+
+- Create a new Slint Rust project from the New Project wizard using the `slint-rust-template` structure
+
 ## [1.7.4] - 2026-11-01
 
 ### Features
