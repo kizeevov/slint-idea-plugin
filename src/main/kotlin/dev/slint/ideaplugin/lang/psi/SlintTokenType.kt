@@ -28,6 +28,29 @@ val SLINT_KEYWORDS_OTHER = create(
         AS
 )
 val SLINT_KEYWORDS_CONTROL = create(IF, ELSE, FOR, RETURN)
+val SLINT_OPERATORS = create(
+        EQ,
+        MINUS_EQ,
+        PLUS_EQ,
+        DIV_EQ,
+        MUL_EQ,
+        ADDITION,
+        SUBTRACTION,
+        MULTIPLY,
+        DIVIDE,
+        MODULO,
+        FLOOR_DIVIDE,
+        AND,
+        OR,
+        NOT,
+        EQUAL,
+        NOT_EQUAL,
+        LESS_THAN,
+        LESS_THAN_OR_EQUAL,
+        GREATER_THAN,
+        GREATER_THAN_OR_EQUAL,
+        QUEST
+)
 val SLINT_BRACES = create(LBRACE, RBRACE)
 val SLINT_BRACKETS = create(LBRACKET, RBRACKET)
 val SLINT_PARENTHESES = create(LPAREN, RPAREN)

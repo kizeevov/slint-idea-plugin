@@ -6,7 +6,9 @@
 
 ### Features
 
+- Slint-LSP binary v1.19.1
 - Create a new Slint Rust project from the New Project wizard using the `slint-rust-template` structure
+- Customizable Slint syntax highlighting in Settings | Editor | Color Scheme | Slint
 
 ## [1.7.4] - 2026-11-01
 
