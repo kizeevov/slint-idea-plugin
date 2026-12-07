@@ -10,6 +10,7 @@
 [Slint](https://slint.dev) support for IDEs based on IntelliJ Platform (simplified functionality for IDEA Community Edition). **Plugin is unofficial!**
 
 The following features are supported:
+- New Slint project creation
 - Syntax highlighting
 - Preview support
 - Code completion

@@ -52,6 +52,10 @@
         <!-- Line Marker Providers -->
         <runLineMarkerContributor language="Slint"
                                   implementationClass="dev.slint.ideaplugin.ide.lineMarkers.PreviewRunLineMarkerContributor"/>
+
+        <!-- New Project -->
+        <directoryProjectGenerator implementation="dev.slint.ideaplugin.ide.newproject.SlintDirectoryProjectGenerator"/>
+        <newProjectWizard.languageGenerator implementation="dev.slint.ideaplugin.ide.newproject.SlintNewProjectWizard"/>
     </extensions>
     <actions>
         <action id="Slint.NewSlintFile"
